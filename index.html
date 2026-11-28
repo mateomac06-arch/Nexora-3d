@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexora | Piezas 3D de arquitectura y diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<div class="promo" id="promo"></div>
+
+<header class="top">
+  <a class="logo" href="#inicio">Nexora</a>
+  <nav>
+    <a href="#coleccion">Colección</a>
+    <a href="#personalizada">Personalizadas</a>
+    <a href="#pedido">Mi pedido</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-text">
+      <h1>Diseño que se puede tocar</h1>
+      <p>Piezas 3D de arquitectura y diseño, hechas en Ecuador. En ediciones limitadas o a tu medida.</p>
+      <div class="btns">
+        <a class="btn" href="#coleccion">Ver colección limitada</a>
+        <a class="btn ghost" href="#personalizada">Pedir una pieza personalizada</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="coleccion">
+    <h2>Colección limitada</h2>
+    <p class="lead">Cada pieza sale en una tirada corta y numerada. Cuando se agota, no vuelve.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="photo p1" role="img" aria-label="Maqueta de escritorio"></div>
+        <h3>Maqueta de escritorio</h3>
+        <div class="stock" data-stock="Maqueta de escritorio"><b></b><span class="barra"><i></i></span></div>
+        <a class="btn" href="#personalizada" data-pieza="Maqueta de escritorio">Pedir esta pieza</a>
+      </article>
+      <article class="card">
+        <div class="photo p2" role="img" aria-label="Objeto de diseño"></div>
+        <h3>Objeto de diseño</h3>
+        <div class="stock" data-stock="Objeto de diseño"><b></b><span class="barra"><i></i></span></div>
+        <a class="btn" href="#personalizada" data-pieza="Objeto de diseño">Pedir esta pieza</a>
+      </article>
+      <article class="card">
+        <div class="photo p3" role="img" aria-label="Pieza de temporada"></div>
+        <h3>Pieza de temporada</h3>
+        <div class="stock" data-stock="Pieza de temporada"><b></b><span class="barra"><i></i></span></div>
+        <a class="btn" href="#personalizada" data-pieza="Pieza de temporada">Pedir esta pieza</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="en3d" class="narrow">
+    <h2>Míralo en 3D</h2>
+    <p class="lead">Arrastra para girar la pieza y usa la rueda del mouse, o pellizca en el celular, para acercar.</p>
+    <div id="visor"></div>
+  </section>
+
+  <section id="personalizada" class="narrow">
+    <h2>Pide tu pieza</h2>
+    <p class="lead">Cuéntanos qué quieres. Recibes tu número de pedido al enviar.</p>
+    <form id="form-pedido">
+      <label>Tu nombre <input name="nombre" required></label>
+      <label>Tu WhatsApp <input name="whatsapp" type="tel" required></label>
+      <label>Qué pieza quieres
+        <select id="tipo" name="tipo">
+          <option>Pieza personalizada</option>
+          <option>Maqueta de escritorio</option>
+          <option>Objeto de diseño</option>
+          <option>Pieza de temporada</option>
+        </select>
+      </label>
+      <label>Describe tu idea <textarea name="idea" rows="4" required></textarea></label>
+      <label>Tamaño aproximado <input name="tamano" placeholder="Ejemplo: 15 cm de alto"></label>
+      <label>Para cuándo la necesitas <input name="fecha" placeholder="Ejemplo: en 3 semanas"></label>
+      <label>Código de descuento (opcional) <input name="codigo"></label>
+      <button class="btn" type="submit">Enviar pedido</button>
+    </form>
+    <p id="confirmacion" class="confirm" role="status"></p>
+  </section>
+
+  <section id="envivo" class="narrow">
+    <h2>En vivo desde el taller</h2>
+    <p class="lead">Mira cómo nace cada pieza, capa por capa.</p>
+    <div class="video" id="video"></div>
+  </section>
+
+  <section id="como" class="narrow">
+    <h2>Cómo funciona</h2>
+    <ol class="steps">
+      <li>Eliges una pieza o nos cuentas tu idea.</li>
+      <li>Recibes tu número de pedido, por ejemplo NX-261127-4821.</li>
+      <li>Te confirmamos precio y tiempo. Al confirmar el pago se asigna tu número de orden.</li>
+      <li>Producimos tu pieza y te avisamos cuando esté lista.</li>
+    </ol>
+  </section>
+
+  <section id="politicas" class="narrow">
+    <h2>Envíos y cambios</h2>
+    <ul class="info">
+      <li>Entrega: la coordinamos contigo por WhatsApp al confirmar el pago.</li>
+      <li>Producción: te confirmamos el tiempo según la pieza.</li>
+      <li>Cambios: si tu pieza llega con algún defecto, escríbenos y lo resolvemos.</li>
+    </ul>
+  </section>
+
+  <section id="pedido" class="narrow">
+    <h2>Mi pedido</h2>
+    <p class="lead">Escribe tu número de pedido y te respondemos con el estado por WhatsApp.</p>
+    <form id="form-seguimiento" class="inline">
+      <input id="num" placeholder="NX-261127-4821" required aria-label="Número de pedido">
+      <button class="btn" type="submit">Consultar</button>
+    </form>
+  </section>
+
+  <section id="contacto" class="narrow">
+    <h2>Contacto</h2>
+    <p class="lead">Escríbenos y respondemos el mismo día.</p>
+    <a class="btn" id="wa" href="#">Escribir por WhatsApp</a>
+  </section>
+</main>
+
+<footer>© Nexora, Ecuador</footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>

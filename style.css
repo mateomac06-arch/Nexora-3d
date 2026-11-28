@@ -1,0 +1,78 @@
+:root{
+  --bg:#15120f; --surface:#1f1b17; --line:#35302a;
+  --text:#f1ece3; --muted:#a89f92; --gold:#c8a96a;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.top{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 5vw;background:rgba(21,18,15,.85);backdrop-filter:blur(8px)}
+.logo{font:700 1.4rem var(--serif);text-decoration:none;letter-spacing:.04em}
+.top nav{display:flex;gap:1.6rem}
+.top nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+.top nav a:hover{color:var(--gold)}
+
+.hero{min-height:100vh;display:flex;align-items:flex-end;padding:8rem 5vw 6vh;
+  background:linear-gradient(to top,rgba(21,18,15,.92),rgba(21,18,15,.15) 60%),
+  url("img/portada.jpg") center/cover,
+  radial-gradient(circle at 70% 30%,#3a3026,#15120f 70%)}
+.hero-text{max-width:42rem}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.6rem,7vw,5rem);margin-bottom:1rem}
+.hero p{color:var(--muted);font-size:1.15rem;margin-bottom:2rem;max-width:34rem}
+.btns{display:flex;flex-wrap:wrap;gap:1rem}
+
+.btn{display:inline-block;background:var(--gold);color:#15120f;font:500 1rem var(--sans);
+  padding:.85rem 1.6rem;border:1px solid var(--gold);border-radius:2px;text-decoration:none;cursor:pointer}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--text)}
+.btn.ghost:hover{color:var(--gold);border-color:var(--gold)}
+
+section{padding:6rem 5vw}
+section.narrow{max-width:46rem;margin:0 auto}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.75rem}
+.lead{color:var(--muted);margin-bottom:2.5rem;max-width:36rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:2rem}
+.card h3{font-size:1.4rem;margin:1rem 0 .25rem}
+.card p{color:var(--muted);margin-bottom:1rem}
+.photo{aspect-ratio:4/5;background-color:var(--surface);background-size:cover;background-position:center;border:1px solid var(--line)}
+.p1{background-image:url("img/pieza1.jpg")}
+.p2{background-image:url("img/pieza2.jpg")}
+.p3{background-image:url("img/pieza3.jpg")}
+
+form{display:grid;gap:1.1rem}
+label{display:grid;gap:.35rem;color:var(--muted);font-size:.95rem}
+input,select,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);padding:.75rem;border-radius:2px}
+form .btn{justify-self:start}
+form.inline{grid-template-columns:1fr auto}
+.confirm{margin-top:1.5rem;color:var(--gold)}
+
+.steps{padding-left:1.2rem;display:grid;gap:1rem;color:var(--muted)}
+.steps li::marker{color:var(--gold)}
+
+footer{padding:3rem 5vw;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+
+@media (max-width:640px){
+  .top nav{gap:1rem}.top nav a{font-size:.85rem}
+  .top{flex-direction:column;gap:.4rem}
+  form.inline{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.promo{position:fixed;inset:0 0 auto;z-index:11;background:var(--gold);color:#15120f;text-align:center;font:500 .9rem var(--sans);padding:.5rem 1rem}
+.top{top:2.3rem}
+.hero{padding-top:10rem}
+.stock{margin-bottom:1rem;color:var(--muted);font-size:.9rem}
+.barra{display:block;height:3px;background:var(--line);margin-top:.4rem}
+.barra i{display:block;height:100%;background:var(--gold)}
+#visor{position:relative;height:min(70vh,32rem);background:var(--surface);border:1px solid var(--line)}
+#visor canvas{display:block}
+#visor[data-vacio]::after{content:attr(data-vacio);position:absolute;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;color:var(--muted)}
+.video{aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;padding:1rem;text-align:center;color:var(--muted)}
+.video iframe{width:100%;height:100%;border:0}
+.info{display:grid;gap:.6rem;color:var(--muted);list-style:none;padding:0}
