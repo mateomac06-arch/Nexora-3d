@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexora | Piezas 3D de arquitectura y diseño</title>
+<link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-
 <div class="promo" id="promo"></div>
-
 <header class="top">
-  <a class="logo" href="#inicio">Nexora</a>
+  <a class="logo" href="#inicio"><img src="img/logo.png" alt="">Nexora</a>
   <nav>
+    <a href="#servicios">Qué hacemos</a>
     <a href="#coleccion">Colección</a>
-    <a href="#personalizada">Personalizadas</a>
-    <a href="#pedido">Mi pedido</a>
+    <a href="#envivo">En vivo</a>
+    <a href="#personalizada">Pedir</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
@@ -27,12 +27,28 @@
 <main>
   <section class="hero" id="inicio">
     <div class="hero-text">
-      <h1>Diseño que se puede tocar</h1>
-      <p>Piezas 3D de arquitectura y diseño, hechas en Ecuador. En ediciones limitadas o a tu medida.</p>
+      <p class="eyebrow">Taller de piezas 3D · Ecuador</p>
+      <h1>Diseñamos piezas <em>que se pueden tocar.</em></h1>
+      <p>Arquitectura y diseño hechos en 3D, en ediciones limitadas o a tu medida.</p>
       <div class="btns">
         <a class="btn" href="#coleccion">Ver colección limitada</a>
         <a class="btn ghost" href="#personalizada">Pedir una pieza personalizada</a>
       </div>
+    </div>
+  </section>
+
+  <div class="marquee"><div id="marquee">
+    <span>Arquitectura</span><span>Diseño</span><span>Maquetas</span><span>Ediciones limitadas</span><span>Piezas a medida</span>
+  </div></div>
+
+  <section id="servicios">
+    <h2>¿Qué hacemos?</h2>
+    <p class="lead">Combinamos diseño y fabricación digital para convertir ideas en objetos reales.</p>
+    <div class="serv">
+      <article><b>01</b><h3>Piezas de arquitectura</h3><p>Maquetas y detalles impresos en 3D con la precisión que tu proyecto necesita.</p></article>
+      <article><b>02</b><h3>Diseño de objetos</h3><p>Objetos pensados desde el material, la forma y la experiencia de quien los usa.</p></article>
+      <article><b>03</b><h3>Piezas a medida</h3><p>Nos cuentas la idea y la convertimos en una pieza real, con tu tamaño y acabado.</p></article>
+      <article><b>04</b><h3>Ediciones limitadas</h3><p>Tiradas cortas y numeradas, hechas para coleccionar.</p></article>
     </div>
   </section>
 
@@ -67,6 +83,13 @@
     <div id="visor"></div>
   </section>
 
+  <section id="envivo" class="narrow">
+    <span class="live">En vivo desde el taller</span>
+    <h2>Mira cómo nace cada pieza</h2>
+    <p class="lead">Nuestra impresora trabaja a la vista, capa por capa.</p>
+    <div class="video" id="video"></div>
+  </section>
+
   <section id="personalizada" class="narrow">
     <h2>Pide tu pieza</h2>
     <p class="lead">Cuéntanos qué quieres. Recibes tu número de pedido al enviar.</p>
@@ -88,12 +111,6 @@
       <button class="btn" type="submit">Enviar pedido</button>
     </form>
     <p id="confirmacion" class="confirm" role="status"></p>
-  </section>
-
-  <section id="envivo" class="narrow">
-    <h2>En vivo desde el taller</h2>
-    <p class="lead">Mira cómo nace cada pieza, capa por capa.</p>
-    <div class="video" id="video"></div>
   </section>
 
   <section id="como" class="narrow">
@@ -125,13 +142,13 @@
   </section>
 
   <section id="contacto" class="narrow">
-    <h2>Contacto</h2>
-    <p class="lead">Escríbenos y respondemos el mismo día.</p>
+    <h2>Cada idea merece su <em>pieza.</em></h2>
+    <p class="lead">Cuéntanos qué necesitas y lo pensamos juntos. Respondemos el mismo día.</p>
     <a class="btn" id="wa" href="#">Escribir por WhatsApp</a>
   </section>
 </main>
 
-<footer>© Nexora, Ecuador</footer>
+<footer><img src="img/logo.png" alt="" width="22" height="22"> © Nexora, Ecuador</footer>
 <script type="module" src="script.js"></script>
 </body>
 </html>
