@@ -3,7 +3,7 @@ import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 // ====== CAMBIA SOLO ESTA PARTE ======
-const WHATSAPP = "593998537785";      // tu número: 593 + número sin el 0
+const WHATSAPP = "593XXXXXXXXX";      // tu número: 593 + número sin el 0
 const CODIGO = "NEXORA10";            // tu código de descuento
 const DESCUENTO = 10;                 // porcentaje de descuento
 const TOTAL = 50;                     // unidades por pieza
@@ -13,7 +13,7 @@ const STOCK = {                       // unidades que quedan (cámbialas a mano 
   "Pieza de temporada": 50
 };
 const MODELO = "modelos/pieza1.stl";  // tu archivo STL
-const VIDEO_EN_VIVO = "";             // código de tu video de YouTube (lo que va después de v=)
+const CANAL_YOUTUBE = "";             // ID de tu canal de YouTube (empieza con UC)
 // =====================================
 
 const abrirWhatsApp = (texto) =>
@@ -23,17 +23,32 @@ const abrirWhatsApp = (texto) =>
 document.getElementById("promo").textContent =
   `Lanzamiento: ${DESCUENTO}% de descuento con el código ${CODIGO}`;
 
+// Cinta que se mueve sola
+const cinta = document.getElementById("marquee");
+cinta.innerHTML += cinta.innerHTML;
+
 // Unidades que quedan
 document.querySelectorAll("[data-stock]").forEach((p) => {
   const q = STOCK[p.dataset.stock] ?? 0;
   p.querySelector("b").textContent = q > 0 ? `Quedan ${q} de ${TOTAL}` : "Agotada";
-  p.querySelector("i").style.width = `${(q / TOTAL) * 100}%`;
+  p.querySelector("i").style.setProperty("--w", `${(q / TOTAL) * 100}%`);
 });
 
-// Transmisión en vivo
+// Animación al hacer scroll
+const io = new IntersectionObserver((items) => items.forEach((it) => {
+  if (it.isIntersecting) { it.target.classList.add("in"); io.unobserve(it.target); }
+}), { threshold: 0.15 });
+document.querySelectorAll("section:not(.hero) > *:not(.grid):not(.serv), .card, .serv article")
+  .forEach((el, i) => {
+    el.classList.add("reveal");
+    if (el.matches(".card, .serv article")) el.style.transitionDelay = `${(i % 4) * 0.12}s`;
+    io.observe(el);
+  });
+
+// Transmisión en vivo permanente: siempre muestra tu canal cuando está en directo
 const video = document.getElementById("video");
-if (VIDEO_EN_VIVO) {
-  video.innerHTML = `<iframe src="https://www.youtube.com/embed/${VIDEO_EN_VIVO}" title="Nexora en vivo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+if (CANAL_YOUTUBE) {
+  video.innerHTML = `<iframe src="https://www.youtube.com/embed/live_stream?channel=${CANAL_YOUTUBE}&autoplay=1&mute=1" title="Nexora en vivo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 } else {
   video.textContent = "Pronto: mira cómo nace cada pieza, en vivo desde el taller.";
 }
@@ -115,7 +130,7 @@ function iniciarVisor() {
       const r = geo.boundingSphere.radius;
       const mesh = new THREE.Mesh(
         geo,
-        new THREE.MeshStandardMaterial({ color: 0xc8a96a, metalness: 0.3, roughness: 0.45 })
+        new THREE.MeshStandardMaterial({ color: 0xff5f00, metalness: 0.25, roughness: 0.45 })
       );
       mesh.rotation.x = -Math.PI / 2;
       scene.add(mesh);
